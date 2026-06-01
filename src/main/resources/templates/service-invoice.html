@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title th:text="#{service.invoice.title}">Confirmar pago</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div class="navbar"><div class="nav-brand"><img class="nav-logo-img" th:src="@{/img/bancosol-logo.png}" alt="BancoSol"><div><div class="nav-title" th:text="#{service.invoice.title}">Confirmar pago</div><div class="nav-subtitle" th:text="#{common.client} + ': ' + ${sessionUser.fullName}">Usuario</div></div></div><div class="lang-switch"><a th:href="@{/atm/services}" th:text="#{nav.back}">Volver</a><a th:href="@{/auth/logout}" th:text="#{nav.logout}">Salir</a></div></div>
+<div class="container narrow">
+  <div class="card">
+    <span class="badge" th:text="#{service.invoice.badge}">Verificación de factura</span>
+    <h1 th:text="#{service.invoice.title}">Confirmar pago</h1>
+    <p class="small" th:text="#{service.invoice.description}">Revisa los datos antes de confirmar.</p>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <div class="grid">
+      <div class="metric"><strong th:text="#{service.company}">Empresa</strong><div th:text="${company}"></div></div>
+      <div class="metric"><strong th:text="#{service.city}">Ciudad</strong><div th:text="${city}"></div></div>
+      <div class="metric"><strong th:text="#{services.title}">Servicio</strong><div th:text="${serviceType}"></div></div>
+      <div class="metric"><strong th:text="#{service.mode}">Modalidad</strong><div th:text="#{service.mode.direct}">Pago directo</div></div>
+      <div class="metric"><strong th:text="#{service.holder}">Titular</strong><div th:text="${holderName}"></div></div>
+      <div class="metric"><strong th:text="#{service.code}">Código</strong><div th:text="${customerCode}"></div></div>
+      <div class="metric"><strong th:text="#{service.months}">Meses adeudados</strong><div th:text="${monthsDue}"></div></div>
+      <div class="metric"><strong th:text="#{service.total}">Monto total</strong><div><span th:text="#{common.currency}">Bs.</span> <span th:text="${#numbers.formatDecimal(amount,1,'COMMA',2,'POINT')}"></span></div></div>
+      <div class="metric"><strong th:text="#{service.frequent}">Pago frecuente</strong><div th:text="${saveAsFrequent ? frequentAlias : #messages.msg('common.no')}"></div></div>
+      <div class="metric"><strong th:text="#{common.availableBalance}">Saldo disponible</strong><div><span th:text="#{common.currency}">Bs.</span> <span th:text="${#numbers.formatDecimal(account.balance,1,'COMMA',2,'POINT')}"></span></div></div>
+    </div>
+    <form th:action="@{'/atm/services/' + ${serviceKey} + '/pay'}" method="post" style="margin-top:1rem" onsubmit="return confirmOperation(this.dataset.message)" th:attr="data-message=#{service.pay}">
+      <input type="hidden" name="customerCode" th:value="${customerCode}"><input type="hidden" name="company" th:value="${company}"><input type="hidden" name="city" th:value="${city}"><input type="hidden" name="paymentMode" value="DIRECTO"><input type="hidden" name="saveAsFrequent" th:value="${saveAsFrequent}"><input type="hidden" name="frequentAlias" th:value="${frequentAlias}">
+      <label th:text="#{service.debitAccount}">Cuenta para debitar</label><select name="debitAccountId" required><option th:each="acc : ${accounts}" th:value="${acc.id}" th:text="${acc.accountNumber + ' - Bs. ' + #numbers.formatDecimal(acc.balance,1,'COMMA',2,'POINT')}"></option></select>
+      <div class="btn-row"><button class="btn secondary" type="submit" th:text="#{service.pay}">Confirmar y pagar</button><a class="btn light" th:href="@{/atm/services}" th:text="#{common.cancel}">Cancelar</a></div>
+    </form>
+  </div>
+</div><script>function confirmOperation(msg){return confirm(msg+'?');}</script></body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="#{inventory.title}">Inventario de efectivo ATM</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="navbar">
+  <div class="nav-brand">
+    <img class="nav-logo-img" th:src="@{/img/bancosol-logo.png}" alt="BancoSol">
+    <div>
+      <div class="nav-title" th:text="#{inventory.title}">Inventario de efectivo ATM</div>
+      <div class="nav-subtitle" th:text="#{inventory.subtitle}">Control de billetes para retiros</div>
+    </div>
+  </div>
+  <div class="lang-switch">
+    <a th:href="@{/admin/dashboard}" th:text="#{nav.back.panel}">Volver al panel</a>
+    <a th:href="@{/auth/logout}" th:text="#{nav.logout}">Salir</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="alert success" th:if="${param.updated}" th:text="#{inventory.updated}">Inventario actualizado correctamente.</div>
+  <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+  <section class="card">
+    <span class="badge" th:text="#{inventory.badge}">Modelo de inventarios</span>
+    <h1 th:text="#{inventory.heading}">Control de efectivo disponible</h1>
+    <p class="small" th:text="#{inventory.description}">Este módulo permite controlar la cantidad de billetes disponibles para los retiros del cajero automático.</p>
+    <div class="grid">
+      <div class="metric">
+        <strong th:text="#{inventory.totalCash}">Efectivo total disponible</strong>
+        <div class="big"><span th:text="#{common.currency}">Bs.</span> <span th:text="${#numbers.formatDecimal(totalCashAvailable,1,'COMMA',2,'POINT')}">0.00</span></div>
+      </div>
+      <div class="metric">
+        <strong th:text="#{inventory.lowStockCount}">Denominaciones en alerta</strong>
+        <div class="big" th:text="${lowStockCount}">0</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 th:text="#{inventory.tableTitle}">Inventario por denominación</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+        <tr>
+          <th th:text="#{inventory.denomination}">Denominación</th>
+          <th th:text="#{inventory.quantity}">Cantidad disponible</th>
+          <th th:text="#{inventory.minimumStock}">Stock mínimo</th>
+          <th th:text="#{inventory.reorderPoint}">Punto de reposición</th>
+          <th th:text="#{inventory.totalByDenomination}">Monto disponible</th>
+          <th th:text="#{common.status}">Estado</th>
+          <th th:text="#{common.action}">Acción</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${inventory}">
+          <td><strong><span th:text="#{common.currency}">Bs.</span> <span th:text="${item.denomination}">100</span></strong></td>
+          <td th:text="${item.quantityAvailable}">0</td>
+          <td th:text="${item.minimumStock}">0</td>
+          <td th:text="${item.reorderPoint}">0</td>
+          <td><span th:text="#{common.currency}">Bs.</span> <span th:text="${#numbers.formatDecimal(item.totalAmount,1,'COMMA',2,'POINT')}">0.00</span></td>
+          <td>
+            <span class="status-chip"
+                  th:classappend="${item.stockStatus == 'NORMAL' ? ' status-ok' : (item.stockStatus == 'LOW' ? ' status-warning' : ' status-danger')}"
+                  th:text="${#messages.msg('inventory.status.' + item.stockStatus)}">Normal</span>
+          </td>
+          <td>
+            <form class="filter-row" th:action="@{'/admin/cash-inventory/' + ${item.id} + '/update'}" method="post">
+              <input type="number" min="0" name="quantityAvailable" th:value="${item.quantityAvailable}" th:placeholder="#{inventory.quantity}">
+              <input type="number" min="0" name="minimumStock" th:value="${item.minimumStock}" th:placeholder="#{inventory.minimumStock}">
+              <input type="number" min="0" name="reorderPoint" th:value="${item.reorderPoint}" th:placeholder="#{inventory.reorderPoint}">
+              <button class="mini-button" type="submit" th:text="#{inventory.update}">Actualizar</button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</body>
+</html>

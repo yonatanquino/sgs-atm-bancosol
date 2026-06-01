@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="#{register.title}">Crear cuenta</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="navbar">
+  <div class="nav-brand"><img class="nav-logo-img" th:src="@{/img/bancosol-logo.png}" alt="BancoSol"><div><div class="nav-title" th:text="#{register.title}">Crear cuenta</div><div class="nav-subtitle" th:text="#{register.subtitle}">Registra tus datos para acceder al cajero digital.</div></div></div>
+  <div class="lang-switch"><a th:href="@{/auth/login}" th:text="#{common.cancel}">Cancelar</a></div>
+</div>
+<div class="container narrow">
+  <div class="card">
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <form th:action="@{/auth/register}" th:object="${registerForm}" method="post" enctype="multipart/form-data">
+      <div class="form-grid">
+        <div><label th:text="#{register.fullName}">Nombre completo</label><input type="text" th:field="*{fullName}" required><small th:errors="*{fullName}"></small></div>
+        <div><label th:text="#{register.ci}">Número de Documento de Identidad (C.I.)</label><input type="text" th:field="*{ci}" required><small th:errors="*{ci}"></small></div>
+        <div><label th:text="#{register.phone}">Número de celular</label><input type="text" th:field="*{phoneNumber}" required><small th:errors="*{phoneNumber}"></small></div>
+        <div><label th:text="#{register.pin}">PIN de cajero</label><input type="password" th:field="*{pin}" inputmode="numeric" required><small th:errors="*{pin}"></small></div>
+        <div><label th:text="#{register.email}">Correo electrónico</label><input type="email" th:field="*{email}" required><small th:errors="*{email}"></small></div>
+        <div><label th:text="#{register.card}">Número de tarjeta física</label><input type="text" th:field="*{cardNumber}" required><small th:errors="*{cardNumber}"></small></div>
+        <div><label th:text="#{register.front}">Documento anverso</label><input type="file" th:field="*{documentFront}" accept="image/*"></div>
+        <div><label th:text="#{register.back}">Documento reverso</label><input type="file" th:field="*{documentBack}" accept="image/*"></div>
+        <div class="form-actions"><button class="btn secondary" type="submit" th:text="#{register.button}">Crear cuenta</button><a class="btn light" th:href="@{/auth/login}" th:text="#{common.cancel}">Cancelar</a></div>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

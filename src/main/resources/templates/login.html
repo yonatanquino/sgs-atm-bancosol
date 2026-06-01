@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="#{login.title}">Acceso seguro</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container auth-grid">
+  <section class="card hero-card">
+    <img class="hero-logo-img" th:src="@{/img/bancosol-logo.png}" alt="BancoSol">
+    <h1 th:text="#{login.welcome}">Bienvenido a BancoSol</h1>
+    <p class="white" th:text="#{login.tagline}">Tus operaciones financieras en un entorno rápido, simple y seguro.</p>
+    <div class="brand-line"></div>
+  </section>
+
+  <section class="card login-card">
+    <div class="login-language">
+      <span th:text="#{login.language}">Idioma</span>
+      <a class="lang-pill" th:classappend="${#locale.language == 'es'} ? ' active' : ''" th:href="@{/lang(lang='es', redirect='/auth/login')}">ES</a>
+      <a class="lang-pill" th:classappend="${#locale.language == 'en'} ? ' active' : ''" th:href="@{/lang(lang='en', redirect='/auth/login')}">EN</a>
+    </div>
+
+    <h1 th:text="#{login.title}">Acceso seguro</h1>
+    <p class="small" th:text="#{login.subtitle}">Ingresa con tu C.I. o número de tarjeta y tu PIN de cajero.</p>
+
+    <div class="alert success" th:if="${param.registered}" th:text="#{login.registered}"></div>
+    <div class="alert success" th:if="${param.logout}" th:text="#{login.logout}"></div>
+    <div class="alert success" th:if="${param.pinChanged}" th:text="#{login.pinChanged}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+    <form th:action="@{/auth/login}" th:object="${loginForm}" method="post" autocomplete="off">
+      <label th:text="#{login.identifier}">C.I. o número de tarjeta</label>
+      <input type="text" th:field="*{identifier}" required autofocus>
+      <small th:errors="*{identifier}"></small>
+
+      <label th:text="#{login.pin}">PIN</label>
+      <input type="password" th:field="*{pin}" required inputmode="numeric">
+      <small th:errors="*{pin}"></small>
+
+      <button class="btn secondary full" type="submit" th:text="#{login.button}">Ingresar</button>
+      <a class="btn light full" th:href="@{/auth/register}" th:text="#{login.create}">Crear cuenta</a>
+      <a class="btn light full" th:href="@{/banknotes/check}" th:text="#{login.banknoteCheck}">Consultar billete observado</a>
+    </form>
+
+    <div class="security-note">
+      <span>🔒</span><span th:text="#{app.secure}">Conexión segura | Sesión protegida | Operaciones verificadas</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

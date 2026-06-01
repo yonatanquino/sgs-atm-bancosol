@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title th:text="#{admin.userDetail}">Detalle de cliente</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div class="navbar">
+  <div class="nav-brand"><img class="nav-logo-img" th:src="@{/img/bancosol-logo.png}" alt="BancoSol"><div><div class="nav-title" th:text="#{admin.userDetail}">Detalle de cliente</div><div class="nav-subtitle" th:text="#{admin.registeredInfo}">Información registrada</div></div></div>
+  <div class="lang-switch"><a th:href="@{/admin/dashboard}" th:text="#{nav.back}">Volver</a><a th:href="@{/auth/logout}" th:text="#{nav.logout}">Salir</a></div>
+</div>
+<div class="container">
+  <section class="card">
+    <span class="badge" th:text="#{common.client}">Cliente</span>
+    <h1 th:text="${selectedUser.fullName}"></h1>
+    <div class="grid">
+      <div class="metric"><strong>C.I.</strong><div th:text="${selectedUser.ci}"></div></div>
+      <div class="metric"><strong th:text="#{common.email}">Correo</strong><div th:text="${selectedUser.email}"></div></div>
+      <div class="metric"><strong th:text="#{common.phone}">Celular</strong><div th:text="${selectedUser.phoneNumber}"></div></div>
+      <div class="metric"><strong th:text="#{dashboard.accountType}">Tipo de cuenta</strong><div th:text="#{common.client}">Cliente</div></div>
+    </div>
+    <p><b th:text="#{admin.documentFront}">Documento anverso</b>: <span th:text="${selectedUser.documentFrontPath}"></span></p>
+    <p><b th:text="#{admin.documentBack}">Documento reverso</b>: <span th:text="${selectedUser.documentBackPath}"></span></p>
+  </section>
+  <section class="card">
+    <h2 th:text="#{admin.clientAccounts}">Cuentas del cliente</h2>
+    <div class="table-wrap"><table class="table"><thead><tr><th th:text="#{common.account}">Cuenta</th><th th:text="#{dashboard.accountType}">Tipo</th><th th:text="#{common.balance}">Saldo</th><th th:text="#{admin.dailyLimit}">Límite diario</th><th th:text="#{admin.temporalLimit}">Límite temporal</th><th th:text="#{common.status}">Estado</th></tr></thead><tbody>
+      <tr th:each="a : ${accounts}">
+        <td th:text="${a.accountNumber}"></td>
+        <td th:text="#{common.client}">Cliente</td>
+        <td><span th:text="#{common.currency}">Bs.</span> <span th:text="${#numbers.formatDecimal(a.balance,1,'COMMA',2,'POINT')}"></span></td>
+        <td><span th:text="#{common.currency}">Bs.</span> <span th:text="${#numbers.formatDecimal(a.dailyLimit,1,'COMMA',2,'POINT')}"></span></td>
+        <td><span th:if="${a.transactionLimit != null}">Bs. <span th:text="${#numbers.formatDecimal(a.transactionLimit,1,'COMMA',2,'POINT')}"></span></span><span th:if="${a.transactionLimit == null}" th:text="#{admin.noLimit}">Sin límite</span></td>
+        <td th:text="${a.status}"></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+</div>
+</body></html>

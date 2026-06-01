@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title th:text="#{services.title}">Pago de servicios básicos</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div class="navbar"><div class="nav-brand"><img class="nav-logo-img" th:src="@{/img/bancosol-logo.png}" alt="BancoSol"><div><div class="nav-title" th:text="#{services.title}">Pago de servicios básicos</div><div class="nav-subtitle" th:text="${sessionUser.fullName}">Usuario</div></div></div><div class="lang-switch"><a th:href="@{/atm/dashboard}" th:text="#{nav.back.panel}">Volver al panel</a><a th:href="@{/auth/logout}" th:text="#{nav.logout}">Salir</a></div></div>
+<div class="container">
+  <section class="card">
+    <span class="badge" th:text="#{menu.services}">Servicios</span>
+    <h1 th:text="#{services.title}">Servicios básicos</h1>
+    <p class="small" th:text="#{services.subtitle}">Selecciona el servicio, consulta la deuda y confirma el pago.</p>
+    <div class="service-grid">
+      <a class="service-card" th:href="@{/atm/services/luz}"><span>⚡</span><strong th:text="#{services.electricity}">Electricidad</strong><small>CRE / DELAPAZ / ENDE</small></a>
+      <a class="service-card" th:href="@{/atm/services/agua}"><span>💧</span><strong th:text="#{services.water}">Agua</strong><small>EPSAS / SAGUAPAC</small></a>
+      <a class="service-card" th:href="@{/atm/services/telecom}"><span>📱</span><strong th:text="#{services.telecom}">Telecomunicaciones</strong><small>Entel / Tigo / Viva</small></a>
+      <a class="service-card" th:href="@{/atm/services/gas}"><span>🔥</span><strong th:text="#{services.gas}">Gas domiciliario</strong><small>YPFB</small></a>
+    </div>
+    <div class="info-box"><strong th:text="#{service.mode.direct}">Pago directo</strong>: <span th:text="#{services.note}">El prototipo permite pago directo.</span></div>
+  </section>
+</div>
+</body></html>

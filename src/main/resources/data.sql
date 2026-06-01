@@ -1,0 +1,7 @@
+INSERT INTO roles (role_name)
+SELECT * FROM (SELECT 'ADMIN') AS tmp
+WHERE NOT EXISTS (SELECT 1 FROM roles WHERE role_name='ADMIN');
+
+INSERT INTO roles (role_name)
+SELECT * FROM (SELECT 'CLIENT') AS tmp
+WHERE NOT EXISTS (SELECT 1 FROM roles WHERE role_name='CLIENT');

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title th:text="#{dashboard.title}">Panel principal</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div class="navbar">
+  <div class="nav-brand"><img class="nav-logo-img" th:src="@{/img/bancosol-logo.png}" alt="BancoSol"><div><div class="nav-title" th:text="#{dashboard.title}">Panel principal del cliente</div><div class="nav-subtitle" th:text="${sessionUser.fullName}">Usuario</div></div></div>
+  <div class="lang-switch"><a th:href="@{/auth/logout}" th:text="#{nav.logout}">Salir</a></div>
+</div>
+<div class="container">
+  <section class="card">
+    <span class="badge" th:text="#{dashboard.badge}">Cajero digital BancoSol</span>
+    <p class="hello"><span th:text="#{dashboard.hello}">Hola,</span> <span th:text="${sessionUser.firstName}">Usuario</span> 👋</p>
+    <div class="grid">
+      <div class="metric"><strong th:text="#{dashboard.accountType}">Tipo de cuenta</strong><div class="big" th:text="#{common.client}">Cliente</div></div>
+      <div class="metric"><strong th:text="#{dashboard.accountNumber}">Número de cuenta</strong><div class="big" th:text="${account.accountNumber}"></div></div>
+      <div class="metric"><strong th:text="#{common.availableBalance}">Saldo disponible</strong><div class="big"><span th:text="#{common.currency}">Bs.</span> <span th:text="${#numbers.formatDecimal(account.balance,1,'COMMA',2,'POINT')}"></span></div></div>
+      <div class="metric"><strong th:text="#{dashboard.tempLimit}">Límite temporal</strong><div th:text="${remainingLimitTime}"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 th:text="#{dashboard.operations}">Operaciones disponibles</h2>
+    <div class="action-grid dashboard-actions">
+      <a class="btn" th:href="@{/atm/deposit}" th:text="#{menu.deposit}">Depósito</a>
+      <a class="btn" th:href="@{/atm/withdraw}" th:text="#{menu.withdraw}">Retiro</a>
+      <a class="btn" th:href="@{/atm/transfer}" th:text="#{menu.transfer}">Transferencia</a>
+      <a class="btn" th:href="@{/atm/services}" th:text="#{menu.services}">Pago de servicios básicos</a>
+      <a class="btn" th:href="@{/atm/history}" th:text="#{menu.history}">Historial</a>
+      <a class="btn" th:href="@{/atm/change-pin}" th:text="#{menu.changePin}">Cambiar PIN</a>
+      <a class="btn" th:href="@{/atm/limits}" th:text="#{menu.limits}">Límite de transacciones</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 th:text="#{dashboard.lastFive}">Últimos 5 movimientos</h2>
+    <div class="table-wrap"><table class="table"><thead><tr><th th:text="#{common.date}">Fecha</th><th th:text="#{common.operation}">Operación</th><th th:text="#{common.amount}">Monto</th><th th:text="#{common.status}">Estado</th></tr></thead><tbody><tr th:each="tx : ${transactions}"><td class="date-cell" th:text="${tx.createdAt != null ? #temporals.format(tx.createdAt,'dd/MM/yyyy HH:mm') : '--/--/---- --:--'}"></td><td th:text="${#messages.msg('tx.type.' + tx.transactionType.name())}"></td><td><span th:text="#{common.currency}">Bs.</span> <span th:text="${#numbers.formatDecimal(tx.amount,1,'COMMA',2,'POINT')}"></span></td><td th:text="${#messages.msg('tx.status.' + tx.status.name())}"></td></tr><tr th:if="${#lists.isEmpty(transactions)}"><td colspan="4" th:text="#{common.noRecords}">Aún no existen registros.</td></tr></tbody></table></div>
+  </section>
+</div>
+</body></html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="#{banknote.title}">Consulta de billetes observados</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container auth-grid">
+  <section class="card hero-card">
+    <img class="hero-logo-img" th:src="@{/img/bancosol-logo.png}" alt="BancoSol">
+    <h1 th:text="#{banknote.hero}">Consulta complementaria</h1>
+    <p class="white" th:text="#{banknote.hero.text}">Módulo académico para consultar billetes observados sin alterar el funcionamiento principal del ATM.</p>
+    <div class="brand-line"></div>
+  </section>
+
+  <section class="card login-card">
+    <h1 th:text="#{banknote.title}">Consulta de billetes observados</h1>
+    <p class="small" th:text="#{banknote.subtitle}">Ingresa el corte, la serie y el número del billete para consultar si coincide con registros observados del prototipo.</p>
+
+    <div class="info-box" th:text="#{banknote.notice}">Este módulo es académico e informativo; no reemplaza la verificación oficial de una entidad financiera.</div>
+
+    <form th:action="@{/banknotes/check}" th:object="${banknoteCheckForm}" method="post" autocomplete="off">
+      <label th:text="#{banknote.denomination}">Corte del billete</label>
+      <select th:field="*{denomination}" required autofocus>
+        <option value="" th:text="#{banknote.select}">Seleccione un corte</option>
+        <option value="10">Bs 10</option>
+        <option value="20">Bs 20</option>
+        <option value="50">Bs 50</option>
+      </select>
+      <small th:errors="*{denomination}"></small>
+
+      <label th:text="#{banknote.series}">Serie</label>
+      <input type="text" th:field="*{series}" maxlength="5" required>
+      <small th:errors="*{series}"></small>
+
+      <label th:text="#{banknote.serial}">Número de serie / código</label>
+      <input type="text" th:field="*{serialNumber}" required>
+      <small th:errors="*{serialNumber}"></small>
+
+      <button class="btn secondary full" type="submit" th:text="#{banknote.button}">Consultar billete</button>
+      <a class="btn light full" th:href="@{/auth/login}" th:text="#{banknote.backLogin}">Volver al login</a>
+    </form>
+
+    <div th:if="${result != null}" th:class="'banknote-result ' + (${result.status == 'OBSERVADO' or result.status == 'NO_REGISTRADO'} ? 'result-danger' : (${result.status == 'CANJE_RECOMENDADO'} ? 'result-warning' : 'result-ok'))">
+      <div class="result-icon" th:text="${result.status == 'OBSERVADO' or result.status == 'NO_REGISTRADO'} ? '⚠️' : (${result.status == 'CANJE_RECOMENDADO'} ? '🟡' : '✅')">✅</div>
+      <div>
+        <strong th:text="${result.title}">No observado</strong><br>
+        <span th:text="${result.reason}">Motivo</span><br><br>
+        <strong th:text="#{banknote.recommendation}">Recomendación:</strong>
+        <span th:text="${result.recommendation}">Recomendación</span>
+      </div>
+    </div>
+
+    <div class="security-note">
+      <span>🧾</span><span th:text="#{banknote.security}">Consulta registrada para trazabilidad del sistema.</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

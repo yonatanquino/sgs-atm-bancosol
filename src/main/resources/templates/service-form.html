@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title th:text="#{service.form.title}">Consultar servicio</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div class="navbar"><div class="nav-brand"><img class="nav-logo-img" th:src="@{/img/bancosol-logo.png}" alt="BancoSol"><div><div class="nav-title" th:text="#{service.form.title}">Consultar deuda pendiente</div><div class="nav-subtitle" th:text="#{common.client} + ': ' + ${sessionUser.fullName}">Usuario</div></div></div><div class="lang-switch"><a th:href="@{/atm/services}" th:text="#{nav.back}">Volver</a><a th:href="@{/auth/logout}" th:text="#{nav.logout}">Salir</a></div></div>
+<div class="container narrow">
+  <div class="card">
+    <span class="badge" th:text="${serviceType}">Servicio</span>
+    <h1 th:text="#{service.form.title}">Consultar deuda pendiente</h1>
+    <p class="small" th:text="#{service.form.description}">Ingresa datos del servicio.</p>
+    <form th:action="@{'/atm/services/' + ${serviceKey} + '/invoice'}" th:object="${servicePaymentForm}" method="post">
+      <label th:text="#{service.city}">Ciudad</label>
+      <select th:field="*{city}">
+        <option value="Santa Cruz">Santa Cruz</option><option value="La Paz">La Paz</option><option value="El Alto">El Alto</option><option value="Cochabamba">Cochabamba</option><option value="Bolivia">Bolivia</option>
+      </select>
+      <label th:text="#{service.company}">Empresa</label>
+      <select th:field="*{company}" required><option value="" th:text="#{service.company.select}">Seleccione una empresa</option><option th:each="item : ${companies}" th:value="${item}" th:text="${item}"></option></select>
+      <input type="hidden" th:field="*{paymentMode}" value="DIRECTO">
+      <label th:text="#{service.code}">Código de cliente, medidor o contrato</label>
+      <input type="text" th:field="*{customerCode}" placeholder="0000000000" required><small th:errors="*{customerCode}"></small>
+      <label th:text="#{service.saveFrequent}">Guardar como pago frecuente</label>
+      <div class="checkbox-row"><input type="checkbox" th:field="*{saveAsFrequent}" id="saveAsFrequent"><span th:text="#{service.saveFrequent.text}">Recordar este servicio para próximos pagos</span></div>
+      <label th:text="#{service.alias}">Nombre del pago frecuente</label>
+      <input type="text" th:field="*{frequentAlias}" th:placeholder="#{service.alias.placeholder}">
+      <div class="btn-row"><button class="btn secondary" type="submit" th:text="#{service.query}">Consultar deuda</button><a class="btn light" th:href="@{/atm/services}" th:text="#{common.cancel}">Cancelar</a></div>
+    </form>
+  </div>
+</div>
+</body></html>
